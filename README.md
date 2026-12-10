@@ -171,6 +171,25 @@ Or directly with `pytest`:
 .venv/bin/pytest test/unit -v
 ```
 
+## Reproducibility and data provenance
+
+For the tested Linux/Python 3.11 environment, install the pinned dependency
+snapshot and run the unit suite:
+
+```bash
+python -m pip install -r requirements-lock.txt
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest test/unit -q
+```
+
+This verifies the local API and model-loading tests. The Docker integration
+suite and historical latency measurements have not been independently
+reproduced by this check. The repository does not yet document the source
+licenses and redistribution permissions for all included housing and demographic
+data, or a repository-wide code license; those should be established before
+reuse or redistribution. Load the serialized model only from a trusted source.
+
+Repository citation metadata is in [`CITATION.cff`](CITATION.cff).
+
 ## Production Deployment Architecture
 
 In a production environment, the training and serving lifecycle separates offline artifact generation (model + fitted `KNNImputer` registered together as a single versioned pipeline artifact) from stateless horizontal API serving:
