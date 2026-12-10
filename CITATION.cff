@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the repository."
+type: software
+title: "Seattle Property Valuation API"
+authors:
+  - name: Seattle Property Valuation API contributors
+repository-code: "https://github.com/arnonbruno/seattle-property-valuation-api"
